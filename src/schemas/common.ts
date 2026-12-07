@@ -59,23 +59,55 @@ export const currencySchema = z
     "ISO currency code for price display (e.g. usd, eur, try). Prices are converted by Amazon's own display logic.",
   );
 
-export const pageSchema = (maxPages: number) =>
-  z
-    .number()
-    .int()
-    .min(1)
-    .max(maxPages)
-    .default(1)
-    .describe(
-      `Ending page number. Each page costs 1 credit; max ${maxPages} pages per request. Default 1.`,
-    );
+/** Highest page number the Real-Time API accepts for min_page and max_page. */
+export const MAX_PAGE_NUMBER = 400;
+/** Most pages one Real-Time request can cover (max_page - min_page + 1). */
+export const MAX_PAGES_PER_REQUEST = 5;
 
 export const minPageSchema = z
   .number()
   .int()
   .min(1)
+  .max(MAX_PAGE_NUMBER)
   .default(1)
-  .describe("Starting page number. Default 1.");
+  .describe(
+    `Starting page number (1 to ${MAX_PAGE_NUMBER}). Default 1. To read past page ${MAX_PAGES_PER_REQUEST}, send a later window, e.g. min_page 6 and max_page 10.`,
+  );
+
+export const maxPageSchema = z
+  .number()
+  .int()
+  .min(1)
+  .max(MAX_PAGE_NUMBER)
+  .optional()
+  .describe(
+    `Ending page number (1 to ${MAX_PAGE_NUMBER}). Must be >= min_page, and one request covers at most ${MAX_PAGES_PER_REQUEST} pages (max_page - min_page + 1 <= ${MAX_PAGES_PER_REQUEST}). Each page costs 1 credit. Defaults to min_page (one page).`,
+  );
+
+/**
+ * Checks the min_page/max_page window the Real-Time API accepts:
+ * max_page >= min_page and at most MAX_PAGES_PER_REQUEST pages.
+ * Returns an error message, or null when the window is valid.
+ */
+export function validatePageWindow(i: Record<string, unknown>): string | null {
+  const min = typeof i.min_page === "number" ? i.min_page : 1;
+  const max = typeof i.max_page === "number" ? i.max_page : min;
+  if (max < min) {
+    return `max_page (${max}) must be greater than or equal to min_page (${min}).`;
+  }
+  const pages = max - min + 1;
+  if (pages > MAX_PAGES_PER_REQUEST) {
+    const end = Math.min(min + MAX_PAGES_PER_REQUEST - 1, MAX_PAGE_NUMBER);
+    return `One request covers at most ${MAX_PAGES_PER_REQUEST} pages, but min_page ${min} to max_page ${max} is ${pages} pages. Request min_page ${min} to max_page ${end}, then continue with the next window.`;
+  }
+  return null;
+}
+
+/** Effective max_page sent to the API: max_page, or min_page when omitted. */
+export function resolveMaxPage(i: Record<string, unknown>): number {
+  const min = typeof i.min_page === "number" ? i.min_page : 1;
+  return typeof i.max_page === "number" ? i.max_page : min;
+}
 
 /**
  * Delivery-address fields for the operations that support an address

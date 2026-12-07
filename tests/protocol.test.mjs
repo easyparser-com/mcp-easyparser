@@ -92,6 +92,40 @@ try {
     console.log("SKIP  missing-key test (EASYPARSER_API_KEY is set)");
   }
 
+  // 5b. Page window: pages up to 400, at most 5 pages per request
+  const pageCall = (args) =>
+    client.callTool({ name: "search_products", arguments: { keyword: "winter jacket", domain: ".com", ...args } });
+  const laterWindow = await pageCall({ min_page: 6, max_page: 10 });
+  check(
+    "page window 6 to 10 passes validation",
+    !/max_page|min_page|Input validation/i.test(laterWindow.content[0].text),
+    laterWindow.content[0].text,
+  );
+  const highPage = await pageCall({ min_page: 400 });
+  check(
+    "min_page 400 alone passes validation",
+    !/max_page|min_page|Input validation/i.test(highPage.content[0].text),
+    highPage.content[0].text,
+  );
+  const tooWide = await pageCall({ min_page: 6, max_page: 12 });
+  check(
+    "window over 5 pages returns guidance",
+    tooWide.isError === true && /at most 5 pages/.test(tooWide.content[0].text) && /max_page 10/.test(tooWide.content[0].text),
+    tooWide.content[0].text,
+  );
+  const reversed = await pageCall({ min_page: 5, max_page: 3 });
+  check(
+    "max_page below min_page returns guidance",
+    reversed.isError === true && /greater than or equal to min_page/.test(reversed.content[0].text),
+    reversed.content[0].text,
+  );
+  try {
+    const over = await pageCall({ min_page: 401, max_page: 401 });
+    check("page above 400 rejected", over.isError === true);
+  } catch {
+    check("page above 400 rejected", true);
+  }
+
   // 6. Schema validation: bad ASIN rejected
   try {
     const badAsin = await client.callTool({

@@ -23,7 +23,7 @@ import {
 } from "./tools/bulk.js";
 import { registerPrompts, registerResources } from "./prompts.js";
 import { TOOL_DEFINITIONS } from "./tools/definitions.js";
-import { validateDeliveryAddress } from "./schemas/common.js";
+import { validateDeliveryAddress, validatePageWindow } from "./schemas/common.js";
 import {
   buildOperationsCatalogResponse,
   CHECK_CREDITS_DESCRIPTION,
@@ -176,6 +176,11 @@ export function createEasyparserServer(ctx: ServerContext): McpServer {
           if (def.name === "get_seller_profile" || def.name === "get_seller_products") {
             const err = validateMutex(input as Record<string, unknown>, "seller_id", "url");
             if (err) return errorResult(`Invalid input: ${err} Example: ${def.name}({ seller_id: "A1MCYUGJD2ILFU", domain: ".com" })`);
+          }
+
+          if ("max_page" in def.schema.shape) {
+            const err = validatePageWindow(input as Record<string, unknown>);
+            if (err) return errorResult(`Invalid input: ${err} Example: ${def.name}({ ..., min_page: 6, max_page: 10 })`);
           }
 
           if ("zip_code" in def.schema.shape) {

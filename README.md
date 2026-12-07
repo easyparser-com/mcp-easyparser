@@ -23,7 +23,7 @@ Product details, seller offers, search results, 12-month sales history, Best Sel
 <thead><tr><th width="220">Tool</th><th>What it returns</th><th width="260">Cost</th></tr></thead>
 <tbody>
 <tr><td><code>get_product_detail</code></td><td>Full product profile: title, price, images, rating, BSR, variants, reviews</td><td>1 credit (+1 with A+ content)</td></tr>
-<tr><td><code>get_product_offers</code></td><td>Every seller offer: prices, conditions, FBA/FBM, Buy Box winner</td><td>1 credit per page (max 5)</td></tr>
+<tr><td><code>get_product_offers</code></td><td>Every seller offer: prices, conditions, FBA/FBM, Buy Box winner</td><td>1 credit per page (max 5 per request, pages 1 to 400)</td></tr>
 <tr><td><code>get_bestseller_rank</code></td><td>Current Best Sellers Rank by category</td><td>1 credit</td></tr>
 <tr><td><code>get_package_dimensions</code></td><td>Exact dimensions, weight, Amazon fee category</td><td>1 credit</td></tr>
 <tr><td><code>get_similar_products</code></td><td>Similar and competing products for an ASIN: title, brand, category, image</td><td>1 credit for 10, 6 for 50, 11 for 100</td></tr>
@@ -36,7 +36,7 @@ Product details, seller offers, search results, 12-month sales history, Best Sel
 <table>
 <thead><tr><th width="220">Tool</th><th>What it returns</th><th width="260">Cost</th></tr></thead>
 <tbody>
-<tr><td><code>search_products</code></td><td>Keyword/category results with prices, ratings, badges</td><td>1 credit per page (max 5)</td></tr>
+<tr><td><code>search_products</code></td><td>Keyword/category results with prices, ratings, badges</td><td>1 credit per page (max 5 per request, pages 1 to 400)</td></tr>
 <tr><td><code>lookup_product</code></td><td>UPC/EAN/GTIN/ISBN → ASIN conversion</td><td>1 credit</td></tr>
 </tbody>
 </table>
@@ -47,8 +47,8 @@ Product details, seller offers, search results, 12-month sales history, Best Sel
 <thead><tr><th width="220">Tool</th><th>What it returns</th><th width="260">Cost</th></tr></thead>
 <tbody>
 <tr><td><code>get_seller_profile</code></td><td>Seller legal name, address, 30/90/365-day feedback trends</td><td>1 credit</td></tr>
-<tr><td><code>get_seller_products</code></td><td>A seller's full catalog with prices and ratings</td><td>1 credit per page (max 5)</td></tr>
-<tr><td><code>get_seller_feedback</code></td><td>Individual buyer feedback, filterable by rating/period</td><td>1 credit per page (max 5)</td></tr>
+<tr><td><code>get_seller_products</code></td><td>A seller's full catalog with prices and ratings</td><td>1 credit per page (max 5 per request, pages 1 to 400)</td></tr>
+<tr><td><code>get_seller_feedback</code></td><td>Individual buyer feedback, filterable by rating/period</td><td>1 credit per page (max 5 per request, pages 1 to 400)</td></tr>
 </tbody>
 </table>
 
