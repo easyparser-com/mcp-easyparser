@@ -142,7 +142,7 @@ export function createEasyparserServer(ctx: ServerContext): McpServer {
   const server = new McpServer(
     {
       name: "easyparser-mcp",
-      version: "1.5.0",
+      version: "1.5.1",
     },
     {
       instructions: SERVER_INSTRUCTIONS,
