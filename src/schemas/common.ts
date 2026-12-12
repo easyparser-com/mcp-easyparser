@@ -56,7 +56,7 @@ export const currencySchema = z
   .string()
   .optional()
   .describe(
-    "ISO currency code for price display (e.g. usd, eur, try). Prices are converted by Amazon's own display logic.",
+    "ISO currency code for price display (e.g. usd, eur, gbp, jpy, try). Prices are converted by Amazon's own display logic. Without it, several marketplaces (.de, .fr, .it, .es, .co.uk, .co.jp, .ae) return USD, so send the marketplace's local currency (eur on .de, gbp on .co.uk, jpy on .co.jp) when you need local prices.",
   );
 
 /** Highest page number the Real-Time API accepts for min_page and max_page. */
